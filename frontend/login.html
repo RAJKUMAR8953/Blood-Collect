@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Blood Connect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body data-page="login">
+
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">🩸</div>
+    <span class="nav-brand-text">Blood<span>Connect Sonbhadra U.P</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="register.html">Register</a></li>
+    <li><a href="search.html">Find Donor</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="register.html" class="btn-nav btn-nav-red">Register</a>
+  </div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="register.html">Register</a>
+</div>
+
+<div class="page-wrapper">
+  <div class="form-container">
+    <div class="form-top-badge">🔐 Secure Login</div>
+    <div class="form-header">
+      <h1>Welcome Back</h1>
+      <p>Login to access your donor dashboard and profile.</p>
+    </div>
+
+    <div id="loginAlert" class="alert"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" name="email" placeholder="you@email.com" required />
+      </div>
+
+      <div class="form-group">
+        <label>Password *</label>
+        <input type="password" name="password" placeholder="Your password" required />
+      </div>
+
+      <button type="submit" id="loginBtn" class="btn btn-primary btn-full" style="margin-top:.75rem">
+        🔐 Login
+      </button>
+    </form>
+
+    <div class="form-divider">or</div>
+
+    <div class="form-footer">
+      Don't have an account? <a href="register.html">Register as Donor</a>
+    </div>
+
+    <div style="margin-top:1.5rem; padding:1rem; background:var(--bg2); border-radius:10px; border:1px solid var(--border)">
+      <p style="font-size:.8rem; color:var(--text-muted); margin-bottom:.5rem">🔑 <strong style="color:var(--text)">Admin Access</strong></p>
+      <p style="font-size:.8rem; color:var(--text-muted)">Admin login is on the <a href="admin.html" style="color:var(--red-light)">Admin Panel</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="api.js"></script>
+<script src="main.js"></script>
+
+<script>
+
+document
+.getElementById("loginForm")
+.addEventListener(
+"submit",
+
+async function(e){
+
+e.preventDefault();
+
+setLoading(
+"loginBtn",
+true
+);
+
+const email =
+document
+.querySelector(
+'input[name="email"]'
+)
+.value;
+
+const password =
+document
+.querySelector(
+'input[name="password"]'
+)
+.value;
+
+try{
+
+const result =
+await API.login({
+
+email,
+password
+
+});
+
+if(result.success){
+
+localStorage.setItem(
+
+"bc_token",
+
+result.token
+
+);
+
+localStorage.setItem(
+
+"bc_user",
+
+JSON.stringify(
+result.user
+)
+
+);
+
+showAlert(
+
+"loginAlert",
+
+"Login Successful",
+
+"success"
+
+);
+
+setTimeout(()=>{
+
+window.location.href=
+"dashboard.html";
+
+},1000);
+
+}else{
+
+showAlert(
+
+"loginAlert",
+
+result.message||
+
+"Login Failed"
+
+);
+
+}
+
+}catch(error){
+
+console.log(error);
+
+showAlert(
+
+"loginAlert",
+
+"Server Error"
+
+);
+
+}
+
+setLoading(
+
+"loginBtn",
+
+false
+
+);
+
+}
+
+);
+
+</script>
+
+</body>
+</html>

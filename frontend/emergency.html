@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Request — Blood Connect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="emergency">
+
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">🩸</div>
+    <span class="nav-brand-text">Blood<span>Connect Sonbhadra U.P</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="register.html">Register</a></li>
+    <li><a href="search.html">Find Donor</a></li>
+    <li><a href="emergency.html" class="active">Emergency</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <span class="nav-guest">
+      <a href="login.html" class="btn-nav btn-nav-ghost">Login</a>
+    </span>
+    <span class="nav-auth" style="display:none">
+      <a href="dashboard.html" class="btn-nav btn-nav-ghost">Dashboard</a>
+      <button onclick="logout()" class="btn-nav btn-nav-red">Logout</button>
+    </span>
+  </div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="search.html">Find Donor</a>
+</div>
+
+<div class="page-wrapper" style="align-items:flex-start; padding-top:6rem; padding-bottom:3rem">
+  <div class="form-container wide" style="margin:0 auto">
+
+    <div class="form-top-badge" style="background:rgba(239,68,68,0.1); border-color:rgba(239,68,68,0.3); color:#f87171">
+      🚨 EMERGENCY
+    </div>
+
+    <div class="form-header">
+      <h1>Emergency Blood Request</h1>
+      <p>Submit an urgent blood request. Our team will review it immediately and help connect you with donors.</p>
+    </div>
+
+    <div id="emergencyAlert" class="alert"></div>
+
+    <form id="emergencyForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Patient Name *</label>
+          <input type="text" name="patientName" placeholder="Patient's full name" required />
+        </div>
+        <div class="form-group">
+          <label>Blood Group Required *</label>
+          <select name="bloodGroup" required>
+            <option value="">Select Blood Group</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+          </select>
+          
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Units Required *</label>
+          <input type="number" name="units" placeholder="No. of units (e.g. 2)" min="1" max="20" required />
+        </div>
+        <div class="form-group">
+          <label>City *</label>
+          <input type="text" name="city" placeholder="City where blood is needed" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Hospital / Location *</label>
+        <input type="text" name="hospital" placeholder="Hospital name and address" required />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Contact Person Name *</label>
+          <input type="text" name="contactName" placeholder="Your name" required />
+        </div>
+        <div class="form-group">
+          <label>Contact Phone *</label>
+          <input type="tel" name="contactPhone" placeholder="Mobile number" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Additional Message</label>
+        <textarea name="message" placeholder="Any additional details about the patient or urgency..."></textarea>
+      </div>
+
+      <button type="submit" id="emergencyBtn" class="btn btn-primary btn-full"
+              style="background:#DC2626; box-shadow:0 0 24px rgba(220,38,38,0.4)">
+        🚨 Submit Emergency Request
+      </button>
+    </form>
+
+    <div style="margin-top:1.5rem; padding:1rem; background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.25); border-radius:10px">
+      <p style="font-size:.85rem; color:#fbbf24">
+        ⚡ <strong>Tip:</strong> Also use the <a href="search.html" style="color:#f59e0b">Search Donors</a> page to directly contact available donors in your city.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="api.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Connect — Save Lives, Donate Blood</title>
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+<body data-page="home">
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">🩸</div>
+    <span class="nav-brand-text">Blood<span>Connect Sonbhadra U.P </span></span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="register.html">Register</a></li>
+    <li><a href="search.html">Find Donor</a></li>
+    <li><a href="emergency.html">Emergency</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <span class="nav-guest">
+      <a href="login.html" class="btn-nav btn-nav-ghost">Login</a>
+      <a href="register.html" class="btn-nav btn-nav-red">Register</a>
+    </span>
+    <span class="nav-auth" style="display:none; align-items:center; gap:.5rem;">
+      <a href="dashboard.html" class="btn-nav btn-nav-ghost">👤 <span class="nav-user-name">Me</span></a>
+      <button onclick="logout()" class="btn-nav btn-nav-red">Logout</button>
+    </span>
+  </div>
+
+  <button class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">🏠 Home</a>
+  <a href="register.html">📝 Register as Donor</a>
+  <a href="search.html">🔍 Find Donor</a>
+  <a href="emergency.html">🚨 Emergency</a>
+  <a href="contact.html">📞 Contact</a>
+  <a href="login.html" class="nav-guest">🔐 Login</a>
+  <a href="dashboard.html" class="nav-auth" style="display:none">📊 Dashboard</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">Life-Saving Platform</div>
+      <h1>
+        Every Drop<br>
+        <span class="highlight">Saves a Life</span>
+      </h1>
+      <p>
+        Blood Connect bridges the gap between blood donors and patients in need.
+        Register as a donor, find donors near you, or raise an emergency blood request — all in one place.
+      </p>
+      <div class="hero-btns">
+        <a href="register.html" class="btn btn-primary">🩸 Become a Donor</a>
+        <a href="search.html" class="btn btn-secondary">🔍 Find Donor</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">8</div>
+          <div class="stat-label">Blood Groups</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">Emergency Access</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">Free</div>
+          <div class="stat-label">Always Free</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="blood-drop-container">
+        <div class="orbit orbit1"><div class="orbit-dot"></div></div>
+        <div class="orbit orbit2"><div class="orbit-dot"></div></div>
+        <div class="blood-drop">
+          <svg class="drop-svg" viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="dropGrad" cx="35%" cy="35%">
+                <stop offset="0%" stop-color="#E8314F"/>
+                <stop offset="100%" stop-color="#7A0015"/>
+              </radialGradient>
+            </defs>
+            <path d="M100 10 C100 10, 20 100, 20 160 A80 80 0 0 0 180 160 C180 100, 100 10, 100 10Z"
+                  fill="url(#dropGrad)" opacity="0.95"/>
+            <path d="M70 170 Q80 150 100 155" stroke="rgba(255,255,255,0.3)" stroke-width="3"
+                  fill="none" stroke-linecap="round"/>
+            <text x="100" y="175" text-anchor="middle" fill="white" font-size="40"
+                  font-weight="900" font-family="Outfit,sans-serif" opacity="0.9">+</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section class="section" style="background:var(--bg2)">
+  <div class="section-inner">
+    <div class="section-label">Why Blood Connect</div>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">Simple, fast, and life-saving — connect with donors in your city within minutes.</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">📝</div>
+        <h3>Register as Donor</h3>
+        <p>Fill a simple form with your blood group, city, and contact details. Your profile goes live instantly for patients to find.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔍</div>
+        <h3>Search Donors</h3>
+        <p>Search by blood group and city to find available donors near you. Get their contact details to reach out directly.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚨</div>
+        <h3>Emergency Requests</h3>
+        <p>In case of emergency, submit a blood request with hospital details. The request is recorded and visible to the admin team.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔒</div>
+        <h3>Secure & Private</h3>
+        <p>All data is stored securely in MongoDB Atlas. JWT authentication protects your account and personal information.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BLOOD GROUPS ── -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label">We Support All</div>
+    <h2 class="section-title">All Blood Groups</h2>
+    <p class="section-sub">Every blood type matters. Find or register as a donor for any of the 8 blood groups.</p>
+
+    <div class="blood-groups">
+      <div class="blood-group-card"><div class="bg-letter">A+</div><div class="bg-label">A Positive</div></div>
+      <div class="blood-group-card"><div class="bg-letter">A-</div><div class="bg-label">A Negative</div></div>
+      <div class="blood-group-card"><div class="bg-letter">B+</div><div class="bg-label">B Positive</div></div>
+      <div class="blood-group-card"><div class="bg-letter">B-</div><div class="bg-label">B Negative</div></div>
+      <div class="blood-group-card"><div class="bg-letter">O+</div><div class="bg-label">O Positive</div></div>
+      <div class="blood-group-card"><div class="bg-letter">O-</div><div class="bg-label">O Negative</div></div>
+      <div class="blood-group-card"><div class="bg-letter">AB+</div><div class="bg-label">AB Positive</div></div>
+      <div class="blood-group-card"><div class="bg-letter">AB-</div><div class="bg-label">AB Negative</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EMERGENCY CTA ── -->
+<section class="section" style="background:var(--bg2)">
+  <div class="section-inner">
+    <div class="emergency-banner">
+      <h2>🚨 Need Blood Urgently?</h2>
+      <p>Submit an emergency blood request and our team will help you find a donor as fast as possible.</p>
+      <a href="emergency.html" class="btn btn-primary">Submit Emergency Request</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="nav-logo">🩸</div>
+        <span style="font-weight:800;font-size:1.1rem">Blood<span style="color:var(--red)">Connect Sonbhadra U.P</span></span>
+      </div>
+      <p>Bridging donors and patients across cities. Every donation is a gift of life.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Pages</h4>
+      <a href="index.html">Home</a>
+      <a href="register.html">Register</a>
+      <a href="login.html">Login</a>
+      <a href="search.html">Find Donor</a>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="emergency.html">Emergency</a>
+      <a href="contact.html">Contact</a>
+      <a href="dashboard.html">Dashboard</a>
+    </div>
+    <div class="footer-col">
+      <h4>Blood Groups</h4>
+      <a href="search.html">A+, A-</a>
+      <a href="search.html">B+, B-</a>
+      <a href="search.html">O+, O-</a>
+      <a href="search.html">AB+, AB-</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Blood Connect. Sonbhadra U.P</span>
+    <span style="color:var(--red)">Create with ❤️ Raj Kumar</span>
+  </div>
+</footer>
+
+<script src="api.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Blood Connect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="admin-login">
+
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">🩸</div>
+    <span class="nav-brand-text">Blood<span>Connect Sonbhadra U.P</span></span>
+  </a>
+  <div class="nav-actions">
+    <a href="index.html" class="btn-nav btn-nav-ghost">← Back to Site</a>
+  </div>
+</nav>
+
+<!-- Admin Login -->
+<div id="adminLoginSection" class="page-wrapper">
+  <div class="form-container">
+    <div class="form-top-badge">🛡️ Admin Access</div>
+    <div class="form-header">
+      <h1>Admin Login</h1>
+      <p>Restricted access — admins only.</p>
+    </div>
+
+    <div id="adminLoginAlert" class="alert"></div>
+
+    <form id="adminLoginForm">
+      <div class="form-group">
+        <label>Admin Email</label>
+        <input type="email" name="email" placeholder="admin@bloodconnect.com" required />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Admin password" required />
+      </div>
+      <button type="submit" id="adminLoginBtn" class="btn btn-primary btn-full">
+        🛡️ Admin Login
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Admin Dashboard -->
+<div id="adminDashSection" style="display:none; padding:5rem 2rem 3rem; min-height:100vh">
+  <div style="max-width:1300px; margin:0 auto">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; flex-wrap:wrap; gap:1rem">
+      <div>
+        <h1 style="font-size:1.75rem; font-weight:800; letter-spacing:-0.5px">Admin Dashboard</h1>
+        <p style="color:var(--text-muted); font-size:.9rem; margin-top:.25rem">Manage donors, emergency requests, and messages</p>
+      </div>
+      <button onclick="adminLogout()" class="btn btn-secondary">Logout</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="users">👥 Registered Donors</button>
+      <button class="admin-tab" data-tab="emergency">🚨 Emergency Requests</button>
+      <button class="admin-tab" data-tab="contacts">📩 Contact Messages</button>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem">
+      <span id="adminCount" style="font-size:.85rem; color:var(--text-muted)"></span>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table>
+        <thead><tr id="adminTableHead"></tr></thead>
+        <tbody id="adminTableBody">
+          <tr><td colspan="7" style="text-align:center; padding:2rem; color:var(--text-muted)">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script src="api.js"></script>
+<script src="main.js"></script>
+<script>
+// Admin-specific login logic
+document.addEventListener('DOMContentLoaded', () => {
+  const token = localStorage.getItem('bc_token');
+  const user = JSON.parse(localStorage.getItem('bc_user') || 'null');
+
+  // Check if already logged in as admin
+  if (token && user?.role === 'admin') {
+    showAdminDash();
+  }
+
+  const form = document.getElementById('adminLoginForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    setLoading('adminLoginBtn', true);
+
+    const data = {
+      email:    form.email.value.trim(),
+      password: form.password.value
+    };
+
+    try {
+      const res = await API.adminLogin(data);
+      if (res.success) {
+        localStorage.setItem('bc_token', res.token);
+        localStorage.setItem('bc_user', JSON.stringify(res.user));
+        showAdminDash();
+      } else {
+        showAlert('adminLoginAlert', res.message || 'Invalid admin credentials.');
+      }
+    } catch {
+      showAlert('adminLoginAlert', 'Server error. Is the backend running?');
+    }
+
+    setLoading('adminLoginBtn', false);
+  });
+
+  // Tab switching
+  document.querySelectorAll('.admin-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      loadAdminTab(tab.dataset.tab);
+    });
+  });
+});
+
+function showAdminDash() {
+  document.getElementById('adminLoginSection').style.display = 'none';
+  document.getElementById('adminDashSection').style.display = 'block';
+  document.body.dataset.page = 'admin';
+  loadAdminTab('users');
+}
+
+function adminLogout() {
+  localStorage.removeItem('bc_token');
+  localStorage.removeItem('bc_user');
+  window.location.reload();
+
+  async function loadAdminTab(tab){
+
+const head =
+document.getElementById(
+"adminTableHead"
+);
+
+const body =
+document.getElementById(
+"adminTableBody"
+);
+
+const count =
+document.getElementById(
+"adminCount"
+);
+
+body.innerHTML=
+`
+<tr>
+<td colspan="7">
+Loading...
+</td>
+</tr>
+`;
+
+let data=[];
+
+try{
+
+if(tab==="users"){
+
+const res=
+await API.adminGetUsers();
+
+data=
+res.users||[];
+
+head.innerHTML=`
+
+<th>Name</th>
+<th>Email</th>
+<th>Mobile</th>
+<th>Blood</th>
+<th>City</th>
+<th>Status</th>
+
+`;
+
+body.innerHTML=
+
+data.map(
+
+u=>`
+
+<tr>
+
+<td>${u.fullName||"-"}</td>
+
+<td>${u.email||"-"}</td>
+
+<td>${u.mobile||"-"}</td>
+
+<td>${u.bloodGroup||"-"}</td>
+
+<td>${u.city||"-"}</td>
+
+<td>
+
+${u.availability?
+
+"✅ Available"
+
+:
+
+"❌ Offline"}
+
+</td>
+
+</tr>
+
+`
+
+).join("");
+
+}
+
+if(tab==="emergency"){
+
+const res=
+
+await API.adminGetEmergency();
+
+data=
+
+res.requests||[];
+
+head.innerHTML=`
+
+<th>Patient</th>
+
+<th>Blood</th>
+
+<th>Hospital</th>
+
+<th>Mobile</th>
+
+<th>Location</th>
+
+`;
+
+body.innerHTML=
+
+data.map(
+
+r=>`
+
+<tr>
+
+<td>${r.patientName||"-"}</td>
+
+<td>${r.bloodGroup||"-"}</td>
+
+<td>${r.hospital||"-"}</td>
+
+<td>${r.mobile||"-"}</td>
+
+<td>${r.location||"-"}</td>
+
+</tr>
+
+`
+
+).join("");
+
+}
+
+if(tab==="contacts"){
+
+const res=
+
+await API.adminGetContacts();
+
+data=
+
+res.contacts||[];
+
+head.innerHTML=`
+
+<th>Name</th>
+
+<th>Email</th>
+
+<th>Subject</th>
+
+<th>Message</th>
+
+`;
+
+body.innerHTML=
+
+data.map(
+
+c=>`
+
+<tr>
+
+<td>${c.name}</td>
+
+<td>${c.email}</td>
+
+<td>${c.subject}</td>
+
+<td>${c.message}</td>
+
+</tr>
+
+`
+
+).join("");
+
+}
+
+count.innerText=
+
+`${data.length} Records`;
+
+if(data.length===0){
+
+body.innerHTML=
+
+`
+
+<tr>
+
+<td colspan="7">
+
+No data found
+
+</td>
+
+</tr>
+
+`;
+
+}
+
+}catch(error){
+
+console.log(error);
+
+body.innerHTML=
+
+`
+
+<tr>
+
+<td colspan="7">
+
+Server Error
+
+</td>
+
+</tr>
+
+`;
+
+}
+
+}
+}
+</script>
+</body>
+</html>

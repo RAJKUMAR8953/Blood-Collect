@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Blood Connect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="contact">
+
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">🩸</div>
+    <span class="nav-brand-text">Blood<span>Connect Sonbhadra  U.P</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="register.html">Register</a></li>
+    <li><a href="search.html">Find Donor</a></li>
+    <li><a href="emergency.html">Emergency</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <span class="nav-guest">
+      <a href="login.html" class="btn-nav btn-nav-ghost">Login</a>
+      <a href="register.html" class="btn-nav btn-nav-red">Register</a>
+    </span>
+    <span class="nav-auth" style="display:none">
+      <a href="dashboard.html" class="btn-nav btn-nav-ghost">Dashboard</a>
+      <button onclick="logout()" class="btn-nav btn-nav-red">Logout</button>
+    </span>
+  </div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="register.html">Register</a>
+</div>
+
+<div style="padding:5rem 2rem 4rem; min-height:100vh">
+  <div style="max-width:1100px; margin:0 auto">
+
+    <div class="contact-grid">
+      <!-- Info side -->
+      <div class="contact-info">
+        <div class="section-label">Get in Touch</div>
+        <h2>Contact Us</h2>
+        <p>Have questions about blood donation, our platform, or need help? We're here to assist you.</p>
+
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <div class="contact-item-title">Email</div>
+            <div class="contact-item-val">rajkm515@gmail.com</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-item-title">Phone</div>
+            <div class="contact-item-val">+91 8953174218, 7991498543</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-item-title">Address</div>
+            <div class="contact-item-val">Govt. Polytechnic Chopan-Sonbhadra ( U.P )</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">🕒</div>
+          <div>
+            <div class="contact-item-title">Emergency</div>
+            <div class="contact-item-val">24/7 Emergency requests available</div>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem; padding:1.5rem; background:var(--card); border:1px solid var(--border); border-radius:14px">
+          <p style="font-size:.9rem; color:var(--text-muted); margin-bottom:1rem">🚨 For blood emergencies:</p>
+          <a href="emergency.html" class="btn btn-primary">Submit Emergency Request</a>
+        </div>
+      </div>
+
+      <!-- Form side -->
+      <div class="form-container" style="max-width:100%">
+        <div class="form-header">
+          <h1 style="font-size:1.5rem">Send a Message</h1>
+          <p>We'll respond within 24 hours.</p>
+        </div>
+
+        <div id="contactAlert" class="alert"></div>
+
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name *</label>
+              <input type="text" name="name" placeholder="Full name" required />
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" name="email" placeholder="you@email.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" name="subject" placeholder="What is this about?" />
+          </div>
+
+          <div class="form-group">
+            <label>Message *</label>
+            <textarea name="message" placeholder="Your message here..." rows="5" required></textarea>
+          </div>
+
+          <button type="submit" id="contactBtn" class="btn btn-primary btn-full">
+            📨 Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="api.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

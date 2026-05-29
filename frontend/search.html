@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Donors — Blood Connect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="search">
+
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">🩸</div>
+    <span class="nav-brand-text">Blood<span>Connect Sonbhadra U.P</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="register.html">Register</a></li>
+    <li><a href="search.html" class="active">Find Donor</a></li>
+    <li><a href="emergency.html">Emergency</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <span class="nav-guest">
+      <a href="login.html" class="btn-nav btn-nav-ghost">Login</a>
+      <a href="register.html" class="btn-nav btn-nav-red">Register</a>
+    </span>
+    <span class="nav-auth" style="display:none">
+      <a href="dashboard.html" class="btn-nav btn-nav-ghost">Dashboard</a>
+      <button onclick="logout()" class="btn-nav btn-nav-red">Logout</button>
+    </span>
+  </div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="register.html">Register</a>
+  <a href="login.html" class="nav-guest">Login</a>
+</div>
+
+<div style="padding: 5rem 2rem 3rem; min-height:100vh">
+  <div style="max-width:1200px; margin:0 auto">
+
+    <div style="margin-bottom:2rem">
+      <div class="section-label">Find Blood</div>
+      <h1 class="section-title">Search Donors</h1>
+      <p class="section-sub">Search for available blood donors by blood group and city.</p>
+    </div>
+
+    <div id="searchAlert" class="alert"></div>
+
+    <div class="search-filters">
+      <h2>🔍 Search Filters</h2>
+      <form id="searchForm">
+        <div class="filter-row">
+          <div class="form-group" style="margin:0">
+            <label>Blood Group</label>
+            <select name="bloodGroup">
+              <option value="">All Blood Groups</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0">
+            <label>City</label>
+            <input type="text" name="city" placeholder="Enter city name..." />
+          </div>
+          <div>
+            <label style="opacity:0">Search</label>
+            <button type="submit" id="searchBtn" class="btn btn-primary" style="width:100%">
+              🔍 Search
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div id="searchResults" class="results-grid">
+      <div class="no-results" style="grid-column:1/-1; padding:3rem">
+        <div class="icon" style="font-size:3rem; margin-bottom:1rem">🔍</div>
+        <p>Enter a blood group or city above to find donors.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="api.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

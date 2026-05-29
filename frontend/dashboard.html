@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Blood Connect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="dashboard">
+
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">🩸</div>
+    <span class="nav-brand-text">Blood<span>Connect Sonbhadra U.P</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="search.html">Find Donor</a></li>
+    <li><a href="emergency.html">Emergency</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <span class="nav-auth" style="display:none; align-items:center; gap:.5rem;">
+      <span style="font-size:.85rem; color:var(--text-muted)">Hi, <span class="nav-user-name"></span></span>
+      <button onclick="logout()" class="btn-nav btn-nav-red">Logout</button>
+    </span>
+  </div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="search.html">Find Donor</a>
+  <a href="emergency.html">Emergency</a>
+  <a onclick="logout()">Logout</a>
+</div>
+
+<div class="dashboard">
+  <div class="dashboard-inner">
+
+    <!-- Header -->
+    <div class="dash-header">
+      <div>
+        <div class="dash-greeting" id="dashGreet">Welcome back! 👋</div>
+        <div class="dash-sub">Here's your donor profile and activity summary.</div>
+      </div>
+      <a href="search.html" class="btn btn-primary">🔍 Find Donors</a>
+    </div>
+
+    <!-- Stats row -->
+    <div class="dash-stats">
+      <div class="dash-stat-card">
+        <div class="dash-stat-top">
+          <div class="dash-stat-icon">🩸</div>
+        </div>
+        <div class="dash-stat-num" id="prof_bloodBadge" style="color:var(--red)">—</div>
+        <div class="dash-stat-label">Blood Group</div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-top">
+          <div class="dash-stat-icon">📍</div>
+        </div>
+        <div class="dash-stat-num" id="prof_city" style="font-size:1.5rem">—</div>
+        <div class="dash-stat-label">City</div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-top">
+          <div class="dash-stat-icon">✅</div>
+        </div>
+        <div style="margin-top:.25rem">
+          <span class="status-badge status-available" id="prof_availability">Available</span>
+        </div>
+        <div class="dash-stat-label" style="margin-top:.5rem">Donor Status</div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-top">
+          <div class="dash-stat-icon">🎂</div>
+        </div>
+        <div class="dash-stat-num" id="prof_age">—</div>
+        <div class="dash-stat-label">Age</div>
+      </div>
+    </div>
+
+    <!-- Main grid -->
+    <div class="dash-grid">
+      <!-- Profile -->
+      <div class="dash-card">
+        <div class="dash-card-title">
+          <span>👤 My Profile</span>
+          <button id="toggleAvailability" class="btn-nav btn-nav-ghost" style="font-size:.8rem; cursor:pointer">Toggle</button>
+        </div>
+        <div class="profile-info">
+          <div class="profile-row">
+            <span class="profile-key">Full Name</span>
+            <span class="profile-val" id="prof_name">—</span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-key">Email</span>
+            <span class="profile-val" id="prof_email">—</span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-key">Mobile</span>
+            <span class="profile-val" id="prof_mobile">—</span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-key">Blood Group</span>
+            <span class="profile-val">
+              <span class="blood-badge" id="prof_bloodGroup">—</span>
+            </span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-key">Gender</span>
+            <span class="profile-val" id="prof_gender">—</span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-key">Address</span>
+            <span class="profile-val" id="prof_address">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick actions -->
+      <div>
+        <div class="dash-card" style="margin-bottom:1.25rem">
+          <div class="dash-card-title">⚡ Quick Actions</div>
+          <div style="display:flex; flex-direction:column; gap:.75rem">
+            <a href="search.html" class="btn btn-secondary btn-full">🔍 Search Donors</a>
+            <a href="emergency.html" class="btn btn-primary btn-full">🚨 Emergency Request</a>
+            <a href="contact.html" class="btn btn-secondary btn-full">📞 Contact Us</a>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-title">ℹ️ Donation Tips</div>
+          <div style="font-size:.85rem; color:var(--text-muted); line-height:1.7">
+            <p>💧 Drink plenty of water before donation</p>
+            <p style="margin-top:.5rem">🍎 Eat iron-rich foods regularly</p>
+            <p style="margin-top:.5rem">😴 Get good sleep the night before</p>
+            <p style="margin-top:.5rem">🚫 Avoid alcohol 24 hrs before</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="api.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
